@@ -277,6 +277,16 @@ const EX=[
 const ZONES=['Pectoraux','Dos','Épaules','Bras','Abdos','Jambes','Fessiers','Corps entier'];
 const TYPES=['Poids du corps','Cardio','Haltères','Barre','Kettlebell','Élastique','Médecine-ball','Mobilité'];
 const EXI=Object.fromEntries(EX.map((e,i)=>[e.n,i]));
+// movements where the elbows go out to the sides read better from the front (angles: 90 = to screen right, 270 = to screen left)
+const PRESSF=[P({...LEGS,a1:90,f1:0,a2:270,f2:0}),P({...LEGS,a1:15,f1:5,a2:345,f2:355})];
+Object.entries({
+  'Clean kettlebell (tirage menton)':{p:[P({...LEGS,a1:182,f1:182,a2:178,f2:178}),P({...LEGS,a1:70,f1:250,a2:290,f2:110})]},
+  'Tractions':{p:[P({...LEGS,a1:25,f1:25,a2:335,f2:335}),P({...LEGS,a1:132,f1:4,a2:228,f2:356})]},
+  'Tractions supination':{p:[P({...LEGS,a1:12,f1:12,a2:348,f2:348}),P({...LEGS,a1:125,f1:332,a2:235,f2:28})]},
+  'Développé militaire':{p:PRESSF},
+  'Développé épaules élastique':{p:PRESSF},
+  'Développé kettlebell':{p:[P({...LEGS,a1:150,f1:10,a2:185,f2:185}),P({...LEGS,a1:8,f1:5,a2:185,f2:185})]},
+}).forEach(([n,o])=>Object.assign(EX[EXI[n]],{front:1},o));
 
 const KEYS=['t','h','a1','f1','a2','f2','l1','s1','l2','s2'];
 function dir(a){a*=Math.PI/180;return[Math.sin(a),-Math.cos(a)]}
