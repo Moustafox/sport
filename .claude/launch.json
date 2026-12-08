@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "www",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "const fs=require('fs'),p=require('path'),T={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png'};require('http').createServer((q,r)=>{const f=p.join('www',decodeURIComponent(q.url.split('?')[0]).replace(/\\.\\./g,'')||'/');const file=f.endsWith(p.sep)?p.join(f,'index.html'):f;fs.readFile(file,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':T[p.extname(file)]||'application/octet-stream'});r.end(d)})}).listen(5173)"],
+      "port": 5173
+    }
+  ]
+}
