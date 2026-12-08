@@ -150,7 +150,7 @@ const PL={t:63,a1:180,f1:180,l1:243,s1:243}; // high plank
 const LEGS={l1:175,s1:175,l2:185,s2:185}; // front view legs
 const P1T={l1:180,s1:180,l2:150,s2:150},P1B={t:40,l1:80,s1:205,l2:95,s2:95}; // single-leg squat top / bottom (far leg forward)
 const LIEB={t:90,h:90,l1:240,s1:180}; // lying on a bench, feet on the floor
-const BULG=[{t:5,l1:157,s1:180,l2:207,s2:248},{t:15,l1:98,s1:207,l2:203,s2:303}],STEP=[{t:10,l1:108,s1:220,l2:180,s2:203},{l2:115,s2:185,y:-22}]; // solved so the rear foot / box foot stays put
+const BULG=[{t:5,l1:157,s1:180,l2:207,s2:248},{t:15,l1:98,s1:207,l2:203,s2:303}],STEP=[{t:10,l1:108,s1:220,l2:180,s2:203},{l2:115,s2:185}]; // the box foot (f1) is pinned on the box top
 const HT=[{t:58,h:58,l1:315,s1:206},{t:90,h:90,l1:270,s1:176}]; // hip thrust, shoulders fixed on the bench
 const P1D='Debout sur une jambe, l\'autre tendue devant. Descendre en squat sur la jambe d\'appui, talon au sol, puis remonter. Faire la série puis changer de jambe.';
 
@@ -164,7 +164,7 @@ const EX=[
  {n:'Gainage',tm:1,z:['Abdos'],ty:'Poids du corps',dur:3,p:[P({t:76,l1:256,s1:256,f1:90}),P({t:77,l1:257,s1:257,f1:90})],d:'Sur les avant-bras, corps aligné de la tête aux pieds, serrer abdos et fessiers.'},
  {n:'Crunch',z:['Abdos'],ty:'Poids du corps',p:[P(LIE),P({...LIE,t:55,h:70,a1:295,f1:295})],d:'Allongé genoux pliés, enrouler le buste en décollant les épaules, sans tirer sur la nuque.'},
  {n:'Relevé de jambes',z:['Abdos'],ty:'Poids du corps',p:[P({t:90,h:90,a1:265,f1:265,l1:270,s1:270}),P({t:90,h:90,a1:265,f1:265,l1:0,s1:0})],d:'Allongé, monter les jambes tendues à la verticale, redescendre sans toucher le sol.'},
- {n:'Mountain climbers',tm:1,z:['Abdos','Corps entier'],ty:'Cardio',ax:'h1',dur:1,p:[P({...PL,l1:130,s1:210,l2:243,s2:243}),P({...PL,l1:243,s1:243,l2:130,s2:210})],d:'En planche, ramener les genoux vers la poitrine en alternance, rapidement.'},
+ {n:'Mountain climbers',tm:1,z:['Abdos','Corps entier'],ty:'Cardio',ax:'h1',dur:1,p:[P({...PL,l1:140,s1:280,l2:243,s2:243}),P({...PL,l1:243,s1:243,l2:140,s2:280})],d:'En planche, ramener les genoux vers la poitrine en alternance, rapidement.'},
  {n:'Burpees',z:['Corps entier'],ty:'Cardio',ax:'hip',dur:3,p:[P(),P({t:50,l1:70,s1:190,a1:170,f1:170}),P(PL),P({t:50,l1:70,s1:190,a1:170,f1:170}),P({a1:15,f1:15,y:-18})],d:'Accroupi, jambes en arrière en planche, revenir accroupi puis sauter bras en l\'air.'},
  {n:'Jumping jacks',tm:1,z:['Corps entier'],ty:'Cardio',front:1,ax:'hip',dur:1,p:[P({a1:165,f1:170,a2:195,f2:190,l1:175,s1:178,l2:185,s2:182}),P({a1:40,f1:20,a2:320,f2:340,l1:160,s1:162,l2:200,s2:198,y:-6})],d:'Sauter en écartant bras et jambes, puis revenir pieds joints bras le long du corps.'},
  {n:'Montées de genoux',tm:1,z:['Corps entier','Jambes'],ty:'Cardio',ax:'hip',dur:.8,p:[P({l1:85,s1:180,l2:180,s2:180,a1:150,f1:60,a2:210,f2:200}),P({l2:85,s2:180,a2:150,f2:60,a1:210,f1:200})],d:'Courir sur place en montant les genoux à hauteur de hanches, bras actifs.'},
@@ -172,7 +172,7 @@ const EX=[
  {n:'Superman',z:['Dos'],ty:'Poids du corps',dur:3,p:[P({t:90,h:90,a1:90,f1:90,l1:270,s1:270}),P({t:80,h:75,a1:75,f1:75,l1:280,s1:280})],d:'À plat ventre, décoller bras et jambes tendus, tenir une seconde, relâcher.'},
  {n:'Bird dog',z:['Dos','Abdos'],ty:'Poids du corps',dur:3,p:[Q,{...Q,a1:80,f1:80,l2:265,s2:265}],d:'À quatre pattes, tendre un bras devant et la jambe opposée derrière, dos plat.'},
  {n:'Chaise',tm:1,z:['Jambes'],ty:'Poids du corps',dur:3,p:[P({l1:90}),P({l1:92})],d:'Dos contre un mur, cuisses parallèles au sol, tenir la position.'},
- {n:'Mollets debout',m:['shin'],z:['Jambes'],ty:'Poids du corps',dur:1.5,p:[P(),P({y:-6})],d:'Monter sur la pointe des pieds, marquer une pause, redescendre lentement.'},
+ {n:'Mollets debout',m:['shin'],z:['Jambes'],ty:'Poids du corps',dur:1.5,p:[P(),P({fa:50})],d:'Monter sur la pointe des pieds, marquer une pause, redescendre lentement.'},
  {n:'Goblet squat',z:['Jambes','Fessiers'],ty:'Kettlebell',eq:'kettlebell',p:[P({a1:165,f1:15}),P({...SQ,t:25,a1:165,f1:15})],d:'Kettlebell tenue contre la poitrine, squat profond en gardant le buste droit.'},
  {n:'Kettlebell swing',z:['Fessiers','Corps entier'],ty:'Kettlebell',eq:'kettlebell',dur:1.4,p:[P({t:65,l1:150,s1:195,a1:200,f1:200}),P({t:-5,a1:90,f1:90})],d:'Charnière de hanche, projeter la kettlebell à hauteur d\'épaules par l\'extension des hanches.'},
  {n:'Soulevé de terre kettlebell',z:['Fessiers','Jambes','Dos'],ty:'Kettlebell',eq:'kettlebell',p:[P({t:65,l1:130,s1:195}),P()],d:'Kettlebell entre les pieds, dos plat, pousser dans le sol et se redresser en serrant les fessiers.'},
@@ -189,7 +189,7 @@ const EX=[
  {n:'Soulevé de terre',z:['Dos','Jambes','Fessiers'],ty:'Barre',eq:'barbell',p:[P({t:65,l1:130,s1:195}),P()],d:'Barre contre les tibias, dos plat, pousser dans le sol et tendre les hanches.'},
  {n:'Rowing barre',z:['Dos'],ty:'Barre',eq:'barbell',p:[P({t:60,l1:165,s1:195}),P({t:60,l1:165,s1:195,a1:250,f1:170})],d:'Buste penché dos plat, tirer la barre vers le nombril en serrant les omoplates.'},
  {n:'Fentes haltères',z:['Jambes','Fessiers'],ty:'Haltères',eq:'dumbbell',p:[P(),P({l1:95,s1:180,l2:205,s2:270})],d:'Un haltère dans chaque main, fente avant contrôlée.'},
- {n:'Squat une jambe haltère',z:['Jambes','Fessiers'],ty:'Haltères',eq:'dumbbell',p:[P({...P1T,a1:90,f1:90}),P({...P1B,a1:90,f1:90})],d:P1D+' Haltère tenu bras tendus devant, il sert de contrepoids.'},
+ {n:'Squat une jambe haltère',z:['Jambes','Fessiers'],ty:'Haltères',eq:'dumbbell',p:[P(P1T),P(P1B)],d:P1D+' Un haltère dans chaque main, bras le long du corps.'},
  {n:'Curl biceps',m:['arm'],z:['Bras'],ty:'Haltères',eq:'dumbbell',p:[P(),P({a1:175,f1:20})],d:'Coudes collés au corps, monter les haltères sans balancer le buste.'},
  {n:'Extension triceps',m:['arm'],z:['Bras'],ty:'Haltères',eq:'dumbbell',p:[P({a1:15,f1:15}),P({a1:15,f1:200})],d:'Haltère au-dessus de la tête, descendre derrière la nuque en gardant les coudes fixes.'},
  {n:'Développé militaire',z:['Épaules'],ty:'Haltères',eq:'dumbbell',p:[P({a1:170,f1:0}),P({a1:5,f1:5})],d:'Haltères à hauteur d\'épaules, pousser au-dessus de la tête sans cambrer.'},
@@ -198,14 +198,14 @@ const EX=[
  {n:'Floor press',z:['Pectoraux','Bras'],ty:'Haltères',eq:'dumbbell',p:[P({...LIE,a1:270,f1:0}),P({...LIE,a1:0,f1:0})],d:'Allongé au sol, coudes au sol, pousser les haltères vers le plafond.'},
  {n:'Cercles de bras',z:['Épaules'],ty:'Mobilité',dur:3,p:[P(),P({a1:90,f1:90}),P({a1:0,f1:0}),P({a1:270,f1:270})],d:'Grands cercles lents avec les bras tendus, dans un sens puis dans l\'autre.'},
  {n:'Chat-vache',z:['Dos'],ty:'Mobilité',dur:4,p:[{...Q,t:72,h:40},{...Q,t:64,h:130}],d:'À quatre pattes, creuser le dos tête levée, puis arrondir le dos tête rentrée.'},
- {n:'Étirement ischios',z:['Jambes'],ty:'Mobilité',dur:4,p:[P({a1:0,f1:0}),P({t:120,h:140,a1:130,f1:190})],d:'Jambes tendues, s\'enrouler vers l\'avant et descendre les mains vers les chevilles.'},
+ {n:'Étirement ischios',z:['Jambes'],ty:'Mobilité',dur:4,p:[P({a1:0,f1:0}),P({t:120,h:140,a1:185,f1:185})],d:'Jambes tendues, s\'enrouler vers l\'avant et descendre les mains vers les chevilles.'},
  {n:'Fente basse (psoas)',z:['Jambes','Fessiers'],ty:'Mobilité',dur:4,p:[P({l1:95,s1:180,l2:205,s2:270}),P({t:-8,l1:85,s1:175,l2:215,s2:275,a1:10,f1:10})],d:'Genou arrière au sol, avancer le bassin et lever les bras pour étirer l\'avant de la hanche.'},
  {n:'Posture de l\'enfant',z:['Dos'],ty:'Mobilité',dur:4,p:[{t:100,h:140,a1:115,f1:115,l1:150,s1:270},{t:104,h:144,a1:117,f1:117,l1:150,s1:270}],d:'Assis sur les talons, allonger les bras devant et relâcher le dos en respirant.'},
  {n:'Étirement quadriceps',z:['Jambes'],ty:'Mobilité',dur:3,p:[{t:0,a1:205,f1:200,a2:180,f2:180,l1:195,s1:330,l2:180,s2:180},{t:3,a1:208,f1:203,a2:180,f2:180,l1:200,s1:335,l2:180,s2:180}],d:'Debout, attraper la cheville et ramener le talon vers la fesse, genoux serrés.'},
  // ---- ajouts : poids du corps ----
  {n:'Pompes genoux',z:['Pectoraux','Bras'],ty:'Poids du corps',ax:'h1',p:[P({t:50,h:50,l1:231,s1:270}),P({t:76,h:76,l1:256,s1:270,a1:275,f1:154})],d:'Pompes en appui sur les genoux : corps aligné des genoux aux épaules, descendre la poitrine entre les mains. Idéal pour progresser vers les pompes complètes.'},
  {n:'Pompes diamant',m:['arm','chest'],z:['Bras','Pectoraux'],ty:'Poids du corps',ax:'h1',p:[P(PL),P({t:71,l1:251,s1:251,a1:230,f1:140})],d:'Mains rapprochées sous la poitrine, pouces et index formant un losange, coudes le long du corps : travaille surtout les triceps.'},
- {n:'Pike push-up',z:['Épaules','Bras'],ty:'Poids du corps',ax:'h1',p:[P({t:125,h:150,a1:130,f1:130,l1:200,s1:200}),P({t:125,h:160,a1:190,f1:110,l1:200,s1:200})],d:'En V, fesses hautes, mains et pieds au sol. Plier les coudes pour amener le sommet de la tête vers le sol, puis pousser. Prépare aux pompes en équilibre.'},
+ {n:'Pike push-up',z:['Épaules','Bras'],ty:'Poids du corps',ax:'f1',p:[P({t:125,h:150,a1:130,f1:130,l1:200,s1:200}),P({t:128,h:165,a1:101,f1:168,l1:207,s1:207})],d:'En V, fesses hautes, mains et pieds au sol. Plier les coudes pour amener le sommet de la tête vers le sol, puis pousser. Prépare aux pompes en équilibre.'},
  {n:'Dips sur banc',m:['arm'],z:['Bras'],ty:'Poids du corps',eq:'benchh',hang:97.5,ax:'h1',p:[P({t:357,h:0,a1:192,f1:176,l1:121,s1:134}),P({t:357,h:0,a1:250,f1:137,l1:66,s1:150})],d:'Mains sur le bord d\'un banc derrière soi, jambes devant. Descendre en pliant les coudes vers l\'arrière jusqu\'à 90°, puis remonter.'},
  {n:'Fente arrière',z:['Jambes','Fessiers'],ty:'Poids du corps',p:[P(),P({l1:95,s1:180,l2:205,s2:270})],d:'Reculer une jambe d\'un grand pas et descendre le genou arrière vers le sol, buste droit. Plus doux pour les genoux que la fente avant.'},
  {n:'Fente latérale',z:['Jambes','Fessiers'],ty:'Poids du corps',front:1,ax:'f2',p:[P({a1:170,f1:170,a2:190,f2:190,l1:146,s1:146,l2:214,s2:214}),P({t:8,a1:160,f1:150,a2:200,f2:210,l1:120,s1:185,l2:225,s2:225})],d:'Pieds très écartés, fléchir une jambe en poussant les fesses en arrière, l\'autre jambe reste tendue. Revenir au centre et alterner.'},
@@ -231,7 +231,7 @@ const EX=[
  {n:'Talons-fesses',tm:1,z:['Jambes','Corps entier'],ty:'Cardio',dur:.8,ax:'hip',p:[P({l1:175,s1:340,l2:180,s2:180,a1:150,f1:60,a2:210,f2:200}),P({l2:175,s2:340,l1:180,s1:180,a2:150,f2:60,a1:210,f1:200})],d:'Courir sur place en ramenant les talons vers les fesses, buste droit, bras actifs.'},
  // ---- haltères ----
  {n:'Rowing haltère',z:['Dos','Bras'],ty:'Haltères',eq:'db1',p:[P({t:60,l1:165,s1:195,a2:150,f2:170}),P({t:60,l1:165,s1:195,a1:250,f1:170,a2:150,f2:170})],d:'Buste penché, une main en appui, tirer l\'haltère vers la hanche en gardant le dos plat, coude près du corps.'},
- {n:'Développé couché haltères',z:['Pectoraux','Bras'],ty:'Haltères',eq:['bench','dumbbell'],p:[P({...LIEB,a1:205,f1:5}),P({...LIEB,a1:0,f1:0})],d:'Allongé sur un banc, haltères à hauteur de poitrine, pousser vers le plafond en rapprochant les haltères, redescendre lentement.'},
+ {n:'Développé couché haltères',z:['Pectoraux','Bras'],ty:'Haltères',eq:['bench','dumbbell'],p:[P({...LIEB,a1:250,f1:5}),P({...LIEB,a1:0,f1:0})],d:'Allongé sur un banc, haltères à hauteur de poitrine, pousser vers le plafond en rapprochant les haltères, redescendre lentement.'},
  {n:'Pull-over haltère',z:['Dos','Pectoraux'],ty:'Haltères',eq:['bench','db1'],p:[P({...LIEB,a1:5,f1:355}),P({...LIEB,a1:115,f1:125})],d:'Allongé sur un banc, un haltère tenu à deux mains au-dessus de la poitrine. Le descendre derrière la tête bras presque tendus, puis le ramener.'},
  {n:'Soulevé de terre roumain haltères',z:['Jambes','Fessiers','Dos'],ty:'Haltères',eq:'dumbbell',p:[P(),P({t:75,l1:168,s1:188})],d:'Jambes presque tendues, pousser les fesses en arrière en descendant les haltères le long des jambes, dos plat, jusqu\'à sentir l\'étirement derrière les cuisses.'},
  {n:'Curl marteau',m:['arm'],z:['Bras'],ty:'Haltères',eq:'dumbbell',p:[P(),P({a1:175,f1:20})],d:'Comme un curl, mais paumes face à face (prise marteau) : sollicite aussi l\'avant-bras.'},
@@ -241,7 +241,7 @@ const EX=[
  {n:'Farmer walk',tm:1,z:['Corps entier','Bras'],ty:'Haltères',eq:'dumbbell',dur:1.2,ax:'hip',p:[P({l1:160,s1:185,l2:200,s2:190}),P({l1:200,s1:190,l2:160,s2:185})],d:'Marcher droit, un haltère lourd dans chaque main, épaules basses et abdos serrés. Tenir la distance ou le temps.'},
  {n:'Thruster haltères',z:['Jambes','Épaules','Corps entier'],ty:'Haltères',eq:'dumbbell',dur:2.5,p:[P({a1:170,f1:0}),P({...SQ,t:25,a1:170,f1:0}),P({a1:5,f1:5})],d:'Haltères aux épaules, descendre en squat puis pousser au-dessus de la tête en remontant, d\'un seul mouvement.'},
  // ---- barre ----
- {n:'Développé couché',z:['Pectoraux','Bras'],ty:'Barre',eq:['bench','barbell'],p:[P({...LIEB,a1:205,f1:5}),P({...LIEB,a1:0,f1:0})],d:'Allongé sur un banc, barre au-dessus de la poitrine, descendre la barre jusqu\'au sternum puis pousser, omoplates serrées.'},
+ {n:'Développé couché',z:['Pectoraux','Bras'],ty:'Barre',eq:['bench','barbell'],p:[P({...LIEB,a1:250,f1:5}),P({...LIEB,a1:0,f1:0})],d:'Allongé sur un banc, barre au-dessus de la poitrine, descendre la barre jusqu\'au sternum puis pousser, omoplates serrées.'},
  {n:'Développé militaire barre',z:['Épaules','Bras'],ty:'Barre',eq:'barbell',p:[P({a1:165,f1:15}),P({a1:5,f1:5})],d:'Debout, barre devant les épaules, la pousser au-dessus de la tête en rentrant le menton, sans cambrer.'},
  {n:'Front squat',z:['Jambes','Fessiers'],ty:'Barre',eq:'barbell',p:[P({a1:95,f1:290}),P({...SQ,t:20,a1:95,f1:290})],d:'Barre posée devant les épaules, coudes hauts, descendre en squat en gardant le buste très droit.'},
  {n:'Hip thrust barre',z:['Fessiers','Jambes'],ty:'Barre',eq:['bencht','barbell'],ax:'neck',p:[P({...HT[0],a1:215,f1:250}),P({...HT[1],a1:250,f1:280})],d:'Hip thrust avec une barre posée sur les hanches (protégée par une mousse) : pousser les hanches vers le haut, serrer les fessiers en haut.'},
@@ -281,25 +281,30 @@ const EXI=Object.fromEntries(EX.map((e,i)=>[e.n,i]));
 const PRESSF=[P({...LEGS,a1:90,f1:0,a2:270,f2:0}),P({...LEGS,a1:15,f1:5,a2:345,f2:355})];
 Object.entries({
   'Clean kettlebell (tirage menton)':{p:[P({...LEGS,a1:182,f1:182,a2:178,f2:178}),P({...LEGS,a1:70,f1:250,a2:290,f2:110})]},
-  'Tractions':{p:[P({...LEGS,a1:25,f1:25,a2:335,f2:335}),P({...LEGS,a1:132,f1:4,a2:228,f2:356})]},
+
   'Tractions supination':{p:[P({...LEGS,a1:12,f1:12,a2:348,f2:348}),P({...LEGS,a1:125,f1:332,a2:235,f2:28})]},
   'Développé militaire':{p:PRESSF},
   'Développé épaules élastique':{p:PRESSF},
   'Développé kettlebell':{p:[P({...LEGS,a1:150,f1:10,a2:185,f2:185}),P({...LEGS,a1:8,f1:5,a2:185,f2:185})]},
 }).forEach(([n,o])=>Object.assign(EX[EXI[n]],{front:1},o));
 
-const KEYS=['t','h','a1','f1','a2','f2','l1','s1','l2','s2'];
+const KEYS=['t','h','a1','f1','a2','f2','l1','s1','l2','s2','fa']; // fa: extra foot angle (tiptoe)
+// lying on the back: poses were written head-right, which put the belly on the floor; mirror them (head left, belly up)
+['Crunch','Relevé de jambes','Pont fessier','Floor press','Pont fessier une jambe','Hip thrust','Hip thrust barre','Hollow body (banane)','Crunch vélo','Sit-up','Battements de jambes','Rowing inversé','Développé couché haltères','Développé couché','Pull-over haltère','Genoux poitrine']
+  .forEach(n=>{const e=EX[EXI[n]];e.p=e.p.map(o=>{const q={...o};for(const k of KEYS)if(k in q)q[k]=(360-q[k])%360;return q})});
+['Relevé de jambes','Hollow body (banane)','Crunch vélo','Battements de jambes','Genoux poitrine'].forEach(n=>EX[EXI[n]].ax='hip'); // hips stay put, legs move
 function dir(a){a*=Math.PI/180;return[Math.sin(a),-Math.cos(a)]}
-function skel(p){
-  const add=(o,a,l)=>{const d=dir(a);return[o[0]+d[0]*l,o[1]+d[1]*l]}, hip=[0,0];
-  const neck=add(hip,p.t,L.t), e1=add(neck,p.a1,L.u), e2=add(neck,p.a2,L.u), k1=add(hip,p.l1,L.th), k2=add(hip,p.l2,L.th);
-  return {hip,neck,head:add(neck,p.h,L.r+2),e1,h1:add(e1,p.f1,L.f),e2,h2:add(e2,p.f2,L.f),k1,f1:add(k1,p.s1,L.sh),k2,f2:add(k2,p.s2,L.sh)};
+function skel(p,fr){ // fr = front view: shoulders and hips spread either side of the torso (limb 1 on screen right)
+  const add=(o,a,l)=>{const d=dir(a);return[o[0]+d[0]*l,o[1]+d[1]*l]}, hip=[0,0], neck=add(hip,p.t,L.t), sh=add(hip,p.t,L.t*.86);
+  const sh1=fr?add(sh,p.t+90,8):neck, sh2=fr?add(sh,p.t-90,8):neck, hp1=fr?add(hip,p.t+90,5):hip, hp2=fr?add(hip,p.t-90,5):hip;
+  const e1=add(sh1,p.a1,L.u), e2=add(sh2,p.a2,L.u), k1=add(hp1,p.l1,L.th), k2=add(hp2,p.l2,L.th);
+  return {hip,neck,sh1,sh2,hp1,hp2,head:add(neck,p.h,L.r+2),e1,h1:add(e1,p.f1,L.f),e2,h2:add(e2,p.f2,L.f),k1,f1:add(k1,p.s1,L.sh),k2,f2:add(k2,p.s2,L.sh)};
 }
 function prep(ex){
   if(ex._p) return;
-  ex._p=ex.p.map(o=>{const p={...o};p.a2??=p.a1;p.f2??=p.f1;p.l2??=p.l1;p.s2??=p.s1;p.h??=p.t;p.y??=0;return p});
+  ex._p=ex.p.map(o=>{const p={...o};p.a2??=p.a1;p.f2??=p.f1;p.l2??=p.l1;p.s2??=p.s1;p.h??=p.t;p.y??=0;p.fa??=0;return p});
   const ax=ex.ax||'f1'; let off=0; // anchor joint x so the figure is centred on average
-  for(const p of ex._p){const s=skel(p),xs=Object.values(s).map(v=>v[0]);off+=s[ax][0]-(Math.min(...xs)+Math.max(...xs))/2}
+  for(const p of ex._p){const s=skel(p,ex.front),xs=Object.values(s).map(v=>v[0]);off+=s[ax][0]-(Math.min(...xs)+Math.max(...xs))/2}
   ex._ax=CX+off/ex._p.length;
 }
 function poseAt(ex,ms){
@@ -338,29 +343,29 @@ const PR={
 };
 // worked muscle -> slices [from, to, profile, t0, t1, side kept]
 const MU={chest:[['hip','neck','to',.55,.92,'A']],abs:[['hip','neck','to',.12,.52,'A']],back:[['hip','neck','to',.2,.95,'B']],
-  glute:[['hip','neck','to',-.12,.2,'B'],['hip','k1','th',-.1,.25,'A']],
-  shoulder:[['neck','e1','ua',-.12,.35],['neck','e2','ua',-.12,.35]],arm:[['neck','e1','ua',.3,.95],['neck','e2','ua',.3,.95]],
-  thigh:[['hip','k1','th',.08,.9],['hip','k2','th',.08,.9]],shin:[['k1','f1','sh',.08,.62,'A'],['k2','f2','sh',.08,.62,'A']]};
+  glute:[['hip','neck','to',-.12,.2,'B'],['hp1','k1','th',-.1,.25,'A']],
+  shoulder:[['sh1','e1','ua',-.12,.35],['sh2','e2','ua',-.12,.35]],arm:[['sh1','e1','ua',.3,.95],['sh2','e2','ua',.3,.95]],
+  thigh:[['hp1','k1','th',.08,.9],['hp2','k2','th',.08,.9]],shin:[['k1','f1','sh',.08,.62,'A'],['k2','f2','sh',.08,.62,'A']]};
 const ZM={Pectoraux:['chest'],Dos:['back'],'Épaules':['shoulder'],Bras:['arm'],Abdos:['abs'],Jambes:['thigh'],Fessiers:['glute'],'Corps entier':['thigh','abs','shoulder']};
 const musc=ex=>ex._m??=[...new Set(ex.m||ex.z.flatMap(z=>ZM[z]))];
 function geo(ex,ms){ // pose -> skeleton in svg coordinates, lowest point on the floor (or hand on the bar)
-  const p=poseAt(ex,ms),s=skel(p),dx=ex._ax-s[ex.ax||'f1'][0];
-  let dy;if(ex.hang)dy=ex.hang-s.h1[1];else{let m=s.head[1]+L.r;for(const k in s)m=Math.max(m,s[k][1]+2.5);dy=FLOOR-m+p.y}
+  const p=poseAt(ex,ms),s=skel(p,ex.front),dx=ex._ax-s[ex.ax||'f1'][0],box=[].concat(ex.eq||[]).includes('box');
+  let dy;if(ex.hang)dy=ex.hang-s.h1[1];else if(box)dy=FLOOR-BOXH-2.5-s.f1[1];else{let m=s.head[1]+L.r;for(const k in s)m=Math.max(m,s[k][1]+2.5);dy=FLOOR-m+p.y}
   for(const k in s)s[k]=[s[k][0]+dx,s[k][1]+dy];
   // feet: perpendicular to the shin, pointing forward (outward in front view), never upward
-  const ft=(f,a,alt)=>{let d=dir(a);if(d[1]<0)d=dir(alt);return[s[f][0]+d[0]*8,s[f][1]+d[1]*8]};
-  s.t1=ft('f1',p.s1-90,90);s.t2=ex.front?ft('f2',p.s2+90,270):ft('f2',p.s2-90,90);
+  const fl=ex.front?4.5:8,ft=(f,a,alt)=>{let d=dir(a);if(d[1]<0)d=dir(alt);return[s[f][0]+d[0]*fl,s[f][1]+d[1]*fl]};
+  s.t1=box?[s.f1[0]+8,s.f1[1]]:ft('f1',p.s1-90+p.fa,90);s.t2=ex.front?ft('f2',p.s2+90,270):ft('f2',p.s2-90+p.fa,90);
   const w=(h,a)=>[s[h][0]+dir(a)[0]*2,s[h][1]+dir(a)[1]*2];s.w1=w('h1',p.f1);s.w2=w('h2',p.f2);
   s.p=p;return s;
 }
-const BACK=/^(bench|box)/,BARS=['pullbar','lowbar']; // BACK equipment is drawn behind the body; bars are static lines at ex.hang
+const BOXH=22,BACK=/^(bench|box)/,BARS=['pullbar','lowbar']; // BACK equipment is drawn behind the body; bars are static lines at ex.hang
 const bench=(x0,x1,top)=>`<path d="M${r1(x0+5)} ${r1(top+4)}V${FLOOR}M${r1(x1-5)} ${r1(top+4)}V${FLOOR}" stroke="#5b6574" stroke-width="3"/><rect x="${r1(x0)}" y="${r1(top)}" width="${r1(x1-x0)}" height="5" rx="2" fill="#4a3f35" stroke="#111418"/>`;
 function equip(t,s,ex){
   if(t=='bench'){const a=s.hip,b=s.neck;return bench(Math.min(a[0],b[0])-8,Math.max(a[0],b[0])+4,Math.max(a[1],b[1])+8.5)}
-  if(t=='bencht'){const[x,y]=s.neck;return bench(x-8,x+22,y+7)}
+  if(t=='bencht'){const[x,y]=s.neck,r=x>s.hip[0];return bench(r?x-8:x-22,r?x+22:x+8,y+7)} // bench under the shoulders, on the head side
   if(t=='benchf')return bench(s.f2[0]-18,s.f2[0]+6,Math.max(s.f2[1],s.t2[1])+2);
   if(t=='benchh'){const[x,y]=s.w1;return bench(x-24,x+5,y+2.5)}
-  if(t=='box'){const y=Math.max(s.f1[1],s.t1[1])+2.5,x=s.f1[0];return`<rect x="${r1(x-10)}" y="${r1(y)}" width="28" height="${r1(FLOOR-y)}" rx="2" fill="#4a3f35" stroke="#111418"/>`}
+  if(t=='box'){const y=FLOOR-BOXH,x=s.f1[0];return`<rect x="${r1(x-10)}" y="${y}" width="28" height="${BOXH}" rx="2" fill="#4a3f35" stroke="#111418"/>`}
   if(t=='band'){const[ax,ay]=ex.an||[r1(s.f1[0]+3),FLOOR-1];return`<path d="M${r1(s.w2[0])} ${r1(s.w2[1])}L${ax} ${ay}L${r1(s.w1[0])} ${r1(s.w1[1])}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>`+(ex.an?`<circle cx="${ax}" cy="${ay}" r="2.5" fill="#8b96a3"/>`:'')}
   if(t=='bandk')return`<path d="M${r1(s.k1[0])} ${r1(s.k1[1])}L${r1(s.k2[0])} ${r1(s.k2[1])}" stroke="#f59e0b" stroke-width="2.5"/>`;
   if(t=='medball'){const[x,y]=s.w1;return`<circle cx="${r1(x)}" cy="${r1(y)}" r="7.5" fill="#6b4f3a" stroke="#111418" stroke-width="1.2"/><path d="M${r1(x-7.5)} ${r1(y)}h15" stroke="#3b2c20" stroke-width="1.2"/>`}
@@ -379,11 +384,14 @@ function fig(i){
   const ex=EX[i];prep(ex);const mus=musc(ex),items=[],far=k=>/2$/.test(k)&&!ex.front;
   const body=(a,b,pr,cut)=>items.push({c:cut?'m':far(b)?'f':'n',d:s=>shape(s[a],s[b],PR[ex.front&&pr=='to'?'tf':pr],cut)});
   const musOf=f=>mus.forEach(m=>(MU[m]||[]).forEach(([a,b,pr,t0,t1,sd])=>{if(f(b))body(a,b,pr,[t0,t1,ex.front?null:sd])}));
-  const leg=n=>{body('hip','k'+n,'th');body('k'+n,'f'+n,'sh');body('f'+n,'t'+n,'ft')};
-  const arm=n=>{body('neck','e'+n,'ua');body('e'+n,'h'+n,'fa');items.push({c:far('h'+n)?'f':'n',d:s=>{const[x,y]=s['w'+n];return`M${r1(x-2.6)} ${r1(y)}a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0`}})};
+  const leg=n=>{body('hp'+n,'k'+n,'th');body('k'+n,'f'+n,'sh');body('f'+n,'t'+n,'ft')};
+  const arm=n=>{body('sh'+n,'e'+n,'ua');body('e'+n,'h'+n,'fa');items.push({c:far('h'+n)?'f':'n',d:s=>{const[x,y]=s['w'+n];return`M${r1(x-2.6)} ${r1(y)}a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0`}})};
   // drawing order: far limbs, neck, torso, head, near leg, near arm; each followed by its muscle highlights
+  // front view: torso first so both shoulders and hips sit on top of it
+  const trunk=()=>{items.push({c:'n',d:s=>shape(s.neck,s.head,PR.nk)});body('hip','neck','to');musOf(b=>b=='neck');items.push({c:'n',head:1})};
+  if(ex.front)trunk();
   leg(2);musOf(b=>b=='k2'||b=='f2');arm(2);musOf(b=>b=='e2');
-  items.push({c:'n',d:s=>shape(s.neck,s.head,PR.nk)});body('hip','neck','to');musOf(b=>b=='neck');items.push({c:'n',head:1});
+  if(!ex.front)trunk();
   leg(1);musOf(b=>b=='k1'||b=='f1');arm(1);musOf(b=>b=='e1');
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 -14 160 154');svg.classList.add('fig');
   const eqs=[].concat(ex.eq||[]);svg._eqs=eqs;
@@ -483,7 +491,7 @@ seances.forEach(s=>s.items.forEach(it=>it.ex=RENAMED[it.ex]||it.ex));
 seances=seances.map(s=>s.rounds?s:{name:s.name,rounds:1,restRounds:60,items:s.items.flatMap(it=>Array.from({length:it.sets||1},()=>({ex:it.ex,mode:it.mode,val:it.val,rest:it.rest})))});
 let draft=null,draftIdx=-1,pickCb=null,draftDone=null; // draftDone: save callback when editing a calendar entry
 const save=()=>store.set('seances',seances);
-const exOf=it=>EXI[it.ex]??0;
+const exOf=it=>EXI[it.ex]??0, hasKg=it=>['Haltères','Barre','Kettlebell','Médecine-ball'].includes(EX[exOf(it)].ty); // exercises with a load
 function sDur(s){const n=s.items.length,one=s.items.reduce((t,it,i)=>t+(it.mode=='time'?it.val:it.val*3)+(i<n-1?it.rest:0),0);return Math.max(1,Math.round((10+s.rounds*one+(s.rounds-1)*s.restRounds)/60))}
 function renderList(){
   $('#sList').style.display='';$('#sEdit').style.display='none';
@@ -513,7 +521,8 @@ function renderEdit(){
       <div class="row"><button class="btn exbtn" data-pick>${i+1}. ${esc(it.ex)} ▾</button><button class="btn sm" data-rm style="flex:0">✕</button></div>
       <div class="seg"><button data-mode="reps" class="${it.mode=='reps'?'on':''}">Répétitions</button><button data-mode="time" class="${it.mode=='time'?'on':''}">Temps</button></div>
       <div class="grid2">${num('val',it.val,1,it.mode=='time'?'Durée (s)':'Répétitions')}
-        ${i<n-1?num('rest',it.rest,0,'Repos après (s)'):'<div class="mut" style="align-self:center">Fin du tour → repos entre tours</div>'}</div>
+        ${i<n-1?num('rest',it.rest,0,'Repos après (s)'):'<div class="mut" style="align-self:center">Fin du tour → repos entre tours</div>'}
+        ${hasKg(it)?`<div><label>Charge (kg)</label><input type="number" inputmode="decimal" min="0" step="0.5" data-k="kg" value="${it.kg??''}"></div>`:''}</div>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-mv="-1">↑ Monter</button><button class="btn sm" data-mv="1">↓ Descendre</button></div>
     </div>`).join('')+
     `<button class="btn" data-add style="width:100%;margin-bottom:12px">+ Ajouter un exercice</button>
@@ -521,7 +530,7 @@ function renderEdit(){
      <div class="row"><button class="btn" data-cancel>Annuler</button><button class="btn pri" data-save>Enregistrer</button></div>`;
 }
 $('#sEdit').oninput=e=>{
-  const k=e.target.dataset.k;if(!k)return;const card=e.target.closest('[data-i]'),v=Math.max(+e.target.min||0,parseInt(e.target.value)||0);
+  const k=e.target.dataset.k;if(!k)return;const card=e.target.closest('[data-i]'),v=Math.max(+e.target.min||0,(k=='kg'?parseFloat:parseInt)(e.target.value)||0);
   if(k=='name')draft.name=e.target.value;else if(!card)draft[k]=v;else draft.items[card.dataset.i][k]=v;
 };
 function openPick(cb){pickCb=cb;picker.reset();$('#pick').classList.add('on')}
@@ -541,7 +550,7 @@ function runSeance(s,onEnd){
   if(!s.items.length)return;
   const n=s.items.length,T=s.rounds,b=[{kind:'prep',label:'Préparez-vous',secs:10,ex:exOf(s.items[0])}];
   for(let r=1;r<=T;r++)s.items.forEach((it,i)=>{
-    const w={kind:'work',label:it.ex+(T>1?` · tour ${r}/${T}`:''),ex:exOf(it)};w[it.mode=='time'?'secs':'reps']=it.val;b.push(w);
+    const w={kind:'work',label:it.ex+(hasKg(it)&&it.kg?` · ${it.kg} kg`:'')+(T>1?` · tour ${r}/${T}`:''),ex:exOf(it)};w[it.mode=='time'?'secs':'reps']=it.val;b.push(w);
     if(i<n-1){if(it.rest)b.push({kind:'rest',label:'Repos',secs:it.rest,ex:exOf(s.items[i+1])})}
     else if(r<T&&s.restRounds)b.push({kind:'rest',label:`Repos entre tours (${r}/${T} fait)`,secs:s.restRounds,ex:exOf(s.items[0])});
   });
