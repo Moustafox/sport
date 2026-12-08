@@ -53,6 +53,11 @@ svg.fig .mus{fill:none;stroke:#ef4444;stroke-linecap:round;opacity:.85}
 .seg button{flex:1;background:none;border:0;padding:9px;font-size:14px;color:var(--mut)}
 .seg button.on{background:var(--acc);color:#06210f;font-weight:600}
 .exbtn{text-align:left;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{background:none;border:1px solid transparent;border-radius:10px;padding:6px 0 2px;font-size:15px;min-height:42px}
+.cal .today{border-color:var(--acc)}.cal .sel{background:var(--acc);color:#06210f}
+.cal i{display:flex;justify-content:center;gap:2px;height:8px}
+.dot{width:6px;height:6px;border-radius:3px;background:var(--acc)}.dot.pl{background:none;border:1px solid var(--prep)}.sel .dot{background:#06210f}
 .legend{display:inline-block;width:10px;height:10px;border-radius:5px;background:#ef4444;opacity:.8;margin-right:4px}
 </style>
 </head>
@@ -83,6 +88,14 @@ svg.fig .mus{fill:none;stroke:#ef4444;stroke-linecap:round;opacity:.85}
     <div id="sEdit" style="display:none"></div>
   </section>
 
+  <section id="t-suivi">
+    <h1>Suivi</h1>
+    <div class="card" id="cal"></div>
+    <div id="calDay"></div>
+    <h2 style="margin-top:20px">Poids</h2>
+    <div class="card" id="wt"></div>
+  </section>
+
   <section id="t-lib">
     <h1>Exercices</h1>
     <div id="lib"></div>
@@ -94,6 +107,7 @@ svg.fig .mus{fill:none;stroke:#ef4444;stroke-linecap:round;opacity:.85}
   <button data-tab="inter"><b>⟳</b>Intervalles</button>
   <button data-tab="seance"><b>☰</b>Séances</button>
   <button data-tab="lib"><b>🏃</b>Exercices</button>
+  <button data-tab="suivi"><b>📅</b>Suivi</button>
 </nav>
 
 <div class="ov" id="runner">
@@ -285,9 +299,9 @@ function renderLaps(){$('#cwLaps').innerHTML=cw.laps.map((t,i)=>`<div><span clas
 /* ---------- Runner (shared by intervals and sessions) ---------- */
 let R=null;
 const KIND={prep:'PRÉPARATION',work:'TRAVAIL',rest:'REPOS'};
-function run(blocks){if(!blocks.length)return;beep(1,.01);wake(true);R={blocks,i:-1};$('#runner').classList.add('on');next()}
+function run(blocks,onEnd){if(!blocks.length)return;beep(1,.01);wake(true);R={blocks,i:-1,onEnd};$('#runner').classList.add('on');next()}
 function next(){
-  R.i++;if(R.i>=R.blocks.length){beep(880,.8);navigator.vibrate?.([300,100,300]);stop();return}
+  R.i++;if(R.i>=R.blocks.length){beep(880,.8);navigator.vibrate?.([300,100,300]);const f=R.onEnd;stop();f?.();return}
   const b=R.blocks[R.i];R.paused=false;R.left=(b.secs||0)*1000;R.end=Date.now()+R.left;R.last=null;
   if(R.i>0){beep(b.kind=='work'?880:440,.35);navigator.vibrate?.(250)}
   const el=$('#runner');el.className='ov on '+b.kind;
@@ -332,7 +346,7 @@ let seances=store.get('seances',[{name:'Full body débutant',rounds:3,restRounds
 const RENAMED={'Épaulé kettlebell':'Clean kettlebell (tirage menton)'};
 seances.forEach(s=>s.items.forEach(it=>it.ex=RENAMED[it.ex]||it.ex));
 seances=seances.map(s=>s.rounds?s:{name:s.name,rounds:1,restRounds:60,items:s.items.flatMap(it=>Array.from({length:it.sets||1},()=>({ex:it.ex,mode:it.mode,val:it.val,rest:it.rest})))});
-let draft=null,draftIdx=-1,pickCb=null;
+let draft=null,draftIdx=-1,pickCb=null,draftDone=null; // draftDone: save callback when editing a calendar entry
 const save=()=>store.set('seances',seances);
 const exOf=it=>EXI[it.ex]??0;
 function sDur(s){const n=s.items.length,one=s.items.reduce((t,it,i)=>t+(it.mode=='time'?it.val:it.val*3)+(i<n-1?it.rest:0),0);return Math.max(1,Math.round((10+s.rounds*one+(s.rounds-1)*s.restRounds)/60))}
@@ -345,8 +359,9 @@ function renderList(){
 }
 $('#sList').onclick=e=>{
   const d=e.target.dataset;
+  draftDone=null;
   if(e.target.id=='sNew'){draft={name:'Ma séance',rounds:3,restRounds:60,items:[]};draftIdx=-1;renderEdit()}
-  else if(d.go)runSeance(seances[d.go]);
+  else if(d.go)runSeance(seances[d.go],()=>logDone(seances[d.go]));
   else if(d.ed){draft=structuredClone(seances[d.ed]);draftIdx=+d.ed;renderEdit()}
   else if(d.del&&e.target.textContent!='Confirmer ?')e.target.textContent='Confirmer ?'; // confirm() is blocked in some webviews
   else if(d.del){seances.splice(d.del,1);save();renderList()}
@@ -355,7 +370,7 @@ const num=(k,v,min,lab)=>`<div><label>${lab}</label><input type="number" inputmo
 function renderEdit(){
   $('#sList').style.display='none';$('#sEdit').style.display='';
   const n=draft.items.length;
-  $('#sEdit').innerHTML=`<h1>${draftIdx<0?'Nouvelle séance':'Modifier'}</h1>
+  $('#sEdit').innerHTML=`<h1>${draftDone?'Modifier (calendrier)':draftIdx<0?'Nouvelle séance':'Modifier'}</h1>
     <label>Nom</label><input data-k="name" value="${esc(draft.name)}" style="margin-bottom:12px">
     <div class="grid2" style="margin-bottom:6px">${num('rounds',draft.rounds,1,'Nombre de tours')}${num('restRounds',draft.restRounds,0,'Repos entre tours (s)')}</div>
     <p class="mut">La suite d'exercices ci-dessous est répétée à chaque tour.</p>`+
@@ -383,10 +398,11 @@ $('#sEdit').onclick=e=>{
   else if(d.mode&&d.mode!=it.mode){it.mode=d.mode;it.val=d.mode=='time'?30:12;renderEdit()}
   else if('rm' in d){draft.items.splice(i,1);renderEdit()}
   else if(d.mv){const j=i+ +d.mv;if(j<0||j>=draft.items.length)return;[draft.items[i],draft.items[j]]=[draft.items[j],draft.items[i]];renderEdit()}
-  else if('cancel' in d)renderList();
+  else if('cancel' in d){if(draftDone){draftDone=null;tab('suivi')}renderList()}
+  else if('save' in d&&draftDone){draft.name=draft.name.trim()||'Séance';const f=draftDone;draftDone=null;f(draft);renderList();tab('suivi')}
   else if('save' in d){draft.name=draft.name.trim()||'Séance';if(draftIdx<0)seances.push(draft);else seances[draftIdx]=draft;save();renderList()}
 };
-function runSeance(s){
+function runSeance(s,onEnd){
   if(!s.items.length)return;
   const n=s.items.length,T=s.rounds,b=[{kind:'prep',label:'Préparez-vous',secs:10,ex:exOf(s.items[0])}];
   for(let r=1;r<=T;r++)s.items.forEach((it,i)=>{
@@ -394,7 +410,7 @@ function runSeance(s){
     if(i<n-1){if(it.rest)b.push({kind:'rest',label:'Repos',secs:it.rest,ex:exOf(s.items[i+1])})}
     else if(r<T&&s.restRounds)b.push({kind:'rest',label:`Repos entre tours (${r}/${T} fait)`,secs:s.restRounds,ex:exOf(s.items[0])});
   });
-  run(b);
+  run(b,onEnd);
 }
 renderList();
 
@@ -434,6 +450,66 @@ $('#dAdd').onclick=()=>{
 };
 function fillSel(k){$('#dSel').innerHTML=seances.map((s,j)=>`<option value="${j}">${esc(s.name)}</option>`).join('')+'<option value="-1">+ Nouvelle séance</option>';$('#dSel').value=k}
 $('#dClose').onclick=()=>$('#detail').classList.remove('on');
+
+/* ---------- Suivi : calendrier des séances + poids ---------- */
+const tab=t=>document.querySelector(`nav [data-tab=${t}]`).click();
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>ymd(new Date());
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const fmtD=k=>{const[y,m,d]=k.split('-');return `${+d} ${MOIS[m-1]} ${y}`};
+let logs=store.get('logs',[]),calSel=today(),calM=new Date();calM.setDate(1); // logs: [{d:'YYYY-MM-DD', s:séance copy, done}]
+const saveLogs=()=>store.set('logs',logs);
+function logDone(s,entry){if(entry&&entry.d==today())entry.done=true;else logs.push({d:today(),s:structuredClone(s),done:true});saveLogs();renderCal()}
+function renderCal(){
+  const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=today();
+  let h=`<div class="row" style="margin-bottom:8px"><button class="btn sm" data-m="-1" style="flex:0">‹</button><b style="text-align:center">${MOIS[m]} ${y}</b><button class="btn sm" data-m="1" style="flex:0">›</button></div>
+    <div class="cal">${['L','M','M','J','V','S','D'].map(x=>`<span class="mut">${x}</span>`).join('')}${'<span></span>'.repeat(first)}`;
+  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;
+    h+=`<button data-d="${k}" class="${k==t?'today ':''}${k==calSel?'sel':''}">${d}<i>${logs.filter(l=>l.d==k).map(l=>`<span class="dot${l.done?'':' pl'}"></span>`).join('')}</i></button>`}
+  $('#cal').innerHTML=h+'</div><p class="mut" style="margin:8px 0 0"><span class="dot" style="display:inline-block"></span> faite &nbsp; <span class="dot pl" style="display:inline-block"></span> prévue</p>';
+  const es=logs.map((l,i)=>[l,i]).filter(([l])=>l.d==calSel);
+  $('#calDay').innerHTML=`<h2>${fmtD(calSel)}</h2>`+(es.length?'':'<p class="mut">Aucune séance ce jour.</p>')+es.map(([l,i])=>`<div class="card" data-li="${i}">
+      <b>${esc(l.s.name)}</b><div class="mut">${l.done?'✓ Faite':'Prévue'} · ${l.s.items.length} exercices × ${l.s.rounds} tour${l.s.rounds>1?'s':''} · ~${sDur(l.s)} min</div>
+      <div class="row" style="margin-top:8px"><button class="btn pri sm" data-a="go">▶ Lancer</button><button class="btn sm" data-a="ed">Modifier</button><button class="btn sm" data-a="tg">${l.done?'Non faite':'Faite ✓'}</button><button class="btn sm" data-a="del">Supprimer</button></div>
+      <label style="margin-top:10px">Copier vers une autre date</label><div class="row"><input type="date" value="${calSel}"><button class="btn sm" data-a="cp" style="flex:0">Copier</button></div></div>`).join('')+
+    (seances.length?`<div class="card"><label>Ajouter une séance ce jour (faite ou prévue)</label><div class="row"><select id="cSel">${seances.map((s,j)=>`<option value="${j}">${esc(s.name)}</option>`).join('')}</select><button class="btn sm" id="cAdd" style="flex:0">Ajouter</button></div>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" id="cDone" style="width:auto" ${calSel<=t?'checked':''}> Déjà faite</label></div>`:'');
+}
+$('#cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m)calM.setMonth(calM.getMonth()+ +b.dataset.m);else calSel=b.dataset.d;renderCal()};
+$('#calDay').onclick=e=>{
+  if(e.target.id=='cAdd'){logs.push({d:calSel,s:structuredClone(seances[$('#cSel').value]),done:$('#cDone').checked});saveLogs();return renderCal()}
+  const a=e.target.dataset.a,card=e.target.closest('[data-li]');if(!a||!card)return;const l=logs[card.dataset.li];
+  if(a=='go')return runSeance(l.s,()=>logDone(l.s,l));
+  if(a=='ed'){draft=structuredClone(l.s);draftDone=s=>{l.s=s;saveLogs();renderCal()};tab('seance');return renderEdit()}
+  if(a=='tg')l.done=!l.done;
+  else if(a=='cp'){const d=card.querySelector('input').value;if(!d)return;logs.push({d,s:structuredClone(l.s),done:false});calSel=d;calM=new Date(d+'T12:00');calM.setDate(1)}
+  else if(a=='del'){if(e.target.textContent!='Confirmer ?')return e.target.textContent='Confirmer ?';logs.splice(card.dataset.li,1)}
+  saveLogs();renderCal();
+};
+renderCal();
+
+let poids=store.get('poids',[]); // [{d:'YYYY-MM-DD', kg}] sorted by date
+function renderWt(){
+  const p=poids,last=p.at(-1),prev=p.at(-2),dif=prev&&last.kg-prev.kg;
+  let h=`<div class="row"><input type="date" id="wD" value="${today()}"><input id="wK" inputmode="decimal" placeholder="kg"><button class="btn pri sm" id="wAdd" style="flex:0">OK</button></div>`;
+  if(last)h+=`<p style="margin:12px 0 6px"><b style="font-size:26px">${last.kg} kg</b> <span class="mut">${prev?`(${dif>0?'+':''}${dif.toFixed(1)} kg) `:''}le ${fmtD(last.d)}</span></p>`;
+  if(p.length>1){
+    const ts=p.map(x=>Date.parse(x.d)),t0=ts[0],tr=ts.at(-1)-t0||1,ks=p.map(x=>x.kg),lo=Math.min(...ks)-.5,hi=Math.max(...ks)+.5;
+    const pt=p.map((x,i)=>[8+(ts[i]-t0)/tr*284,8+(hi-x.kg)/(hi-lo)*94]);
+    h+=`<svg viewBox="0 0 300 130" style="width:100%"><text x="296" y="14" text-anchor="end" fill="var(--mut)" font-size="10">${Math.max(...ks)} kg</text><text x="296" y="100" text-anchor="end" fill="var(--mut)" font-size="10">${Math.min(...ks)} kg</text>
+      <polyline points="${pt.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>${pt.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="var(--acc)"/>`).join('')}
+      <text x="8" y="124" fill="var(--mut)" font-size="10">${fmtD(p[0].d)}</text><text x="292" y="124" text-anchor="end" fill="var(--mut)" font-size="10">${fmtD(last.d)}</text></svg>`}
+  h+='<div class="laps">'+p.map((x,i)=>[x,i]).reverse().slice(0,10).map(([x,i])=>`<div><span class="mut">${fmtD(x.d)}</span><span>${x.kg} kg</span><button class="btn sm" data-wi="${i}" style="flex:0">✕</button></div>`).join('')+'</div>';
+  $('#wt').innerHTML=h;
+}
+$('#wt').onclick=e=>{
+  if(e.target.id=='wAdd'){const kg=parseFloat($('#wK').value.replace(',','.')),d=$('#wD').value;
+    if(!d||!(kg>20&&kg<400))return $('#wK').focus(); // reject typos
+    poids=poids.filter(x=>x.d!=d).concat({d,kg:Math.round(kg*10)/10}).sort((a,b)=>a.d<b.d?-1:1)}
+  else if(e.target.dataset.wi)poids.splice(e.target.dataset.wi,1);else return;
+  store.set('poids',poids);renderWt();
+};
+renderWt();
 
 
 /* ---------- Animation loop ---------- */
