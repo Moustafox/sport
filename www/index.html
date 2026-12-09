@@ -190,6 +190,8 @@ const EX=[
  {n:'Rowing barre',z:['Dos'],ty:'Barre',eq:'barbell',p:[P({t:60,l1:165,s1:195}),P({t:60,l1:165,s1:195,a1:250,f1:170})],d:'Buste penché dos plat, tirer la barre vers le nombril en serrant les omoplates.'},
  {n:'Fentes haltères',z:['Jambes','Fessiers'],ty:'Haltères',eq:'dumbbell',p:[P(),P({l1:95,s1:180,l2:205,s2:270})],d:'Un haltère dans chaque main, fente avant contrôlée.'},
  {n:'Squat une jambe haltère',z:['Jambes','Fessiers'],ty:'Haltères',eq:'dumbbell',p:[P(P1T),P(P1B)],d:P1D+' Un haltère dans chaque main, bras le long du corps.'},
+ {n:'Curl biceps kettlebell',m:['arm'],z:['Bras'],ty:'Kettlebell',eq:'kettlebell',p:[P(),P({a1:175,f1:20})],d:'Kettlebell tenue par la poignée, coude collé au corps, monter la kettlebell vers l\'épaule sans balancer le buste. Changer de bras.'},
+ {n:'Around the world kettlebell',z:['Épaules','Bras'],ty:'Kettlebell',eq:'kbhalo',front:1,dur:3.2,p:[P({...LEGS,a1:35,f1:232,a2:325,f2:128}),P({...LEGS,a1:65,f1:337,a2:7,f2:73}),P({...LEGS,a1:36,f1:303,a2:324,f2:57}),P({...LEGS,a1:353,f1:287,a2:295,f2:23})],d:'Kettlebell tenue à deux mains par les côtés de la poignée, à hauteur du menton. Faire le tour de la tête en la gardant proche, abdos serrés et buste immobile. Changer de sens à chaque série.'},
  {n:'Curl biceps',m:['arm'],z:['Bras'],ty:'Haltères',eq:'dumbbell',p:[P(),P({a1:175,f1:20})],d:'Coudes collés au corps, monter les haltères sans balancer le buste.'},
  {n:'Extension triceps',m:['arm'],z:['Bras'],ty:'Haltères',eq:'dumbbell',p:[P({a1:15,f1:15}),P({a1:15,f1:200})],d:'Haltère au-dessus de la tête, descendre derrière la nuque en gardant les coudes fixes.'},
  {n:'Développé militaire',z:['Épaules'],ty:'Haltères',eq:'dumbbell',p:[P({a1:170,f1:0}),P({a1:5,f1:5})],d:'Haltères à hauteur d\'épaules, pousser au-dessus de la tête sans cambrer.'},
@@ -280,7 +282,7 @@ const EXI=Object.fromEntries(EX.map((e,i)=>[e.n,i]));
 // movements where the elbows go out to the sides read better from the front (angles: 90 = to screen right, 270 = to screen left)
 const PRESSF=[P({...LEGS,a1:90,f1:0,a2:270,f2:0}),P({...LEGS,a1:15,f1:5,a2:345,f2:355})];
 Object.entries({
-  'Clean kettlebell (tirage menton)':{p:[P({...LEGS,a1:182,f1:182,a2:178,f2:178}),P({...LEGS,a1:70,f1:250,a2:290,f2:110})]},
+  'Clean kettlebell (tirage menton)':{eq:'kb2',p:[P({...LEGS,a1:172,f1:201,a2:188,f2:159}),P({...LEGS,a1:35,f1:232,a2:325,f2:128})]},
 
   'Tractions supination':{p:[P({...LEGS,a1:12,f1:12,a2:348,f2:348}),P({...LEGS,a1:125,f1:332,a2:235,f2:28})]},
   'Développé militaire':{p:PRESSF},
@@ -373,6 +375,8 @@ function equip(t,s,ex){
   const kb=([x,y])=>`<path d="M${r1(x-3.5)} ${r1(y+5)}Q${r1(x-4)} ${r1(y-1.5)} ${r1(x)} ${r1(y-1.5)}Q${r1(x+4)} ${r1(y-1.5)} ${r1(x+3.5)} ${r1(y+5)}" fill="none" stroke="#3b4350" stroke-width="2.4"/><circle cx="${r1(x)}" cy="${r1(y+10)}" r="6.8" fill="#3b4350" stroke="#111418" stroke-width="1.2"/><path d="M${r1(x-3.5)} ${r1(y+7.5)}a4 4 0 0 1 3 -2.5" stroke="#5b6574" stroke-width="1.4" fill="none"/>`;
   const db=([x,y])=>`<rect x="${r1(x-8)}" y="${r1(y-1)}" width="16" height="2" fill="#8b96a3"/><rect x="${r1(x-9)}" y="${r1(y-5)}" width="4" height="10" rx="1" fill="#3b4350" stroke="#111418"/><rect x="${r1(x+5)}" y="${r1(y-5)}" width="4" height="10" rx="1" fill="#3b4350" stroke="#111418"/>`;
   if(t=='kettlebell')return kb(s.w1);
+  if(t=='kb2'||t=='kbhalo'){const[xl,yl]=s.w2,[xr,yr]=s.w1,y=Math.min(yl,yr),x=(xl+xr)/2; // held by both hands, handle spanning them
+    return`<path d="M${r1(xl)} ${r1(y+5)}V${r1(y)}H${r1(xr)}V${r1(y+5)}" fill="none" stroke="#3b4350" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${r1(x)}" cy="${r1(y+10)}" r="6.8" fill="#3b4350" stroke="#111418" stroke-width="1.2"/>`}
   if(t=='dumbbell')return db(s.w2)+db(s.w1);
   if(t=='db1')return db(s.w1);
   if(t=='barbell'){const[x,y]=s.w1;return`<circle cx="${r1(x)}" cy="${r1(y)}" r="13" fill="#2a3039" stroke="#8b96a3" stroke-width="1.5"/><circle cx="${r1(x)}" cy="${r1(y)}" r="7" fill="none" stroke="#3b4350" stroke-width="2"/><circle cx="${r1(x)}" cy="${r1(y)}" r="2.6" fill="#c4ccd6"/>`}
@@ -397,10 +401,10 @@ function fig(i){
   const eqs=[].concat(ex.eq||[]);svg._eqs=eqs;
   svg.innerHTML=(eqs.includes('pullbar')?'':`<path d="M4 ${FLOOR+1}H156" stroke="#2d343d" stroke-width="2"/><ellipse class="sh" fill="rgba(0,0,0,.45)" ry="2.6"/>`)+
     (eqs.some(e=>BARS.includes(e))?`<path d="M15 ${ex.hang}H145" stroke="#8b96a3" stroke-width="3" stroke-linecap="round"/>`:'')+
-    (eqs.some(e=>BACK.test(e))?'<g class="eqb"></g>':'')+
+    '<g class="eqb"></g>'+
     items.map(it=>it.head?`<ellipse class="it" fill="${COL.n}" stroke="#111418" stroke-width="1.3" rx="9" ry="9.2"/>`:
       `<path class="it" fill="${COL[it.c]}" ${it.c=='m'?'opacity=".8"':'stroke="#111418" stroke-width="1.3" stroke-linejoin="round"'}/>`).join('')+
-    (eqs.some(e=>!BACK.test(e)&&!BARS.includes(e))?'<g class="eq"></g>':'');
+    '<g class="eq"></g>';
   svg._it=[...svg.querySelectorAll('.it')];svg._items=items;svg._sh=svg.querySelector('.sh');svg._eq=svg.querySelector('.eq');svg._eqb=svg.querySelector('.eqb');svg._ex=i;
   FIGS.add(svg);frame(svg,0);return svg;
 }
@@ -411,8 +415,9 @@ function frame(svg,ms){
     else e.setAttribute('d',it.d(s))});
   if(svg._sh){const xs=Object.values(s).filter(v=>Array.isArray(v)&&v[1]>FLOOR-6).map(v=>v[0]); // shadow under what touches the floor
     if(xs.length){const a=Math.min(...xs),b=Math.max(...xs);svg._sh.setAttribute('cx',r1((a+b)/2));svg._sh.setAttribute('cy',FLOOR+1);svg._sh.setAttribute('rx',r1((b-a)/2+9))}}
-  if(svg._eqb)svg._eqb.innerHTML=svg._eqs.filter(e=>BACK.test(e)).map(e=>equip(e,s,ex)).join('');
-  if(svg._eq)svg._eq.innerHTML=svg._eqs.filter(e=>!BACK.test(e)&&!BARS.includes(e)).map(e=>equip(e,s,ex)).join('');
+  const bk=e=>BACK.test(e)||e=='kbhalo'&&(s.w1[1]+s.w2[1])/2<s.head[1]; // around the world: behind the head once above it
+  svg._eqb.innerHTML=svg._eqs.filter(bk).map(e=>equip(e,s,ex)).join('');
+  svg._eq.innerHTML=svg._eqs.filter(e=>!bk(e)&&!BARS.includes(e)).map(e=>equip(e,s,ex)).join('');
 }
 
 /* ---------- Tabs ---------- */
