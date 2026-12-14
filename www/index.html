@@ -173,6 +173,8 @@ const EX=[
  {n:'Bird dog',z:['Dos','Abdos'],ty:'Poids du corps',dur:3,p:[Q,{...Q,a1:80,f1:80,l2:265,s2:265}],d:'À quatre pattes, tendre un bras devant et la jambe opposée derrière, dos plat.'},
  {n:'Chaise',tm:1,z:['Jambes'],ty:'Poids du corps',dur:3,p:[P({l1:90}),P({l1:92})],d:'Dos contre un mur, cuisses parallèles au sol, tenir la position.'},
  {n:'Mollets debout',m:['shin'],z:['Jambes'],ty:'Poids du corps',dur:1.5,p:[P(),P({fa:50})],d:'Monter sur la pointe des pieds, marquer une pause, redescendre lentement.'},
+ {n:'Mollets debout haltères',m:['shin'],z:['Jambes'],ty:'Haltères',eq:'dumbbell',dur:1.5,p:[P(),P({fa:50})],d:'Un haltère dans chaque main, bras le long du corps. Monter sur la pointe des pieds, marquer une pause, redescendre lentement.'},
+ {n:'Mollets debout kettlebell',m:['shin'],z:['Jambes'],ty:'Kettlebell',eq:'kettlebell',dur:1.5,p:[P(),P({fa:50})],d:'Kettlebell tenue d\'une main le long du corps (changer de main à chaque série) ou contre la poitrine. Monter sur la pointe des pieds, marquer une pause, redescendre lentement.'},
  {n:'Goblet squat',z:['Jambes','Fessiers'],ty:'Kettlebell',eq:'kettlebell',p:[P({a1:165,f1:15}),P({...SQ,t:25,a1:165,f1:15})],d:'Kettlebell tenue contre la poitrine, squat profond en gardant le buste droit.'},
  {n:'Kettlebell swing',z:['Fessiers','Corps entier'],ty:'Kettlebell',eq:'kettlebell',dur:1.4,p:[P({t:65,l1:150,s1:195,a1:200,f1:200}),P({t:-5,a1:90,f1:90})],d:'Charnière de hanche, projeter la kettlebell à hauteur d\'épaules par l\'extension des hanches.'},
  {n:'Soulevé de terre kettlebell',z:['Fessiers','Jambes','Dos'],ty:'Kettlebell',eq:'kettlebell',p:[P({t:65,l1:130,s1:195}),P()],d:'Kettlebell entre les pieds, dos plat, pousser dans le sol et se redresser en serrant les fessiers.'},
@@ -352,11 +354,12 @@ const ZM={Pectoraux:['chest'],Dos:['back'],'Épaules':['shoulder'],Bras:['arm'],
 const musc=ex=>ex._m??=[...new Set(ex.m||ex.z.flatMap(z=>ZM[z]))];
 function geo(ex,ms){ // pose -> skeleton in svg coordinates, lowest point on the floor (or hand on the bar)
   const p=poseAt(ex,ms),s=skel(p,ex.front),dx=ex._ax-s[ex.ax||'f1'][0],box=[].concat(ex.eq||[]).includes('box');
-  let dy;if(ex.hang)dy=ex.hang-s.h1[1];else if(box)dy=FLOOR-BOXH-2.5-s.f1[1];else{let m=s.head[1]+L.r;for(const k in s)m=Math.max(m,s[k][1]+2.5);dy=FLOOR-m+p.y}
+  // feet: perpendicular to the shin, pointing forward (outward in front view); upward only when the leg is lifted or lying (toes to the sky)
+  const fl=ex.front?4.5:8,ft=(f,sa,off,alt)=>{let d=dir(sa+off);if(d[1]<0&&dir(sa)[1]>.3)d=dir(alt);return[s[f][0]+d[0]*fl,s[f][1]+d[1]*fl]};
+  s.t1=box?[s.f1[0]+8,s.f1[1]]:ft('f1',p.s1,p.fa-90,90);s.t2=ex.front?ft('f2',p.s2,90,270):ft('f2',p.s2,p.fa-90,90);
+  // toes count for the floor only on tiptoe (fa), elsewhere they may sink a little
+  let dy;if(ex.hang)dy=ex.hang-s.h1[1];else if(box)dy=FLOOR-BOXH-2.5-s.f1[1];else{let m=s.head[1]+L.r;for(const k in s)if(p.fa||!/^t[12]$/.test(k))m=Math.max(m,s[k][1]+2.5);dy=FLOOR-m+p.y}
   for(const k in s)s[k]=[s[k][0]+dx,s[k][1]+dy];
-  // feet: perpendicular to the shin, pointing forward (outward in front view), never upward
-  const fl=ex.front?4.5:8,ft=(f,a,alt)=>{let d=dir(a);if(d[1]<0)d=dir(alt);return[s[f][0]+d[0]*fl,s[f][1]+d[1]*fl]};
-  s.t1=box?[s.f1[0]+8,s.f1[1]]:ft('f1',p.s1-90+p.fa,90);s.t2=ex.front?ft('f2',p.s2+90,270):ft('f2',p.s2-90+p.fa,90);
   const w=(h,a)=>[s[h][0]+dir(a)[0]*2,s[h][1]+dir(a)[1]*2];s.w1=w('h1',p.f1);s.w2=w('h2',p.f2);
   s.p=p;return s;
 }
