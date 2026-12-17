@@ -505,7 +505,7 @@ function renderList(){
   $('#sList').style.display='';$('#sEdit').style.display='none';
   $('#sList').innerHTML='<h1>Séances</h1>'+seances.map((s,i)=>`<div class="card"><h2>${esc(s.name)}</h2>
     <div class="mut">${s.items.length} exercices × ${s.rounds} tour${s.rounds>1?'s':''} · repos ${s.restRounds}s entre tours · ~${sDur(s)} min</div>
-    <div class="row" style="margin-top:10px"><button class="btn pri sm" data-go="${i}">▶ Lancer</button><button class="btn sm" data-ed="${i}">Modifier</button><button class="btn sm" data-del="${i}">Supprimer</button></div></div>`).join('')+
+    <div class="row" style="margin-top:10px"><button class="btn pri sm" data-go="${i}">▶ Lancer</button><button class="btn sm" data-ed="${i}">Modifier</button><button class="btn sm" data-dup="${i}">Dupliquer</button><button class="btn sm" data-del="${i}">Supprimer</button></div></div>`).join('')+
     '<button class="btn" id="sNew" style="width:100%">+ Nouvelle séance</button>';
 }
 $('#sList').onclick=e=>{
@@ -514,6 +514,7 @@ $('#sList').onclick=e=>{
   if(e.target.id=='sNew'){draft={name:'Ma séance',rounds:3,restRounds:60,items:[]};draftIdx=-1;renderEdit()}
   else if(d.go)runSeance(seances[d.go],()=>logDone(seances[d.go]));
   else if(d.ed){draft=structuredClone(seances[d.ed]);draftIdx=+d.ed;renderEdit()}
+  else if(d.dup){const c=structuredClone(seances[d.dup]);c.name+=' (copie)';seances.splice(+d.dup+1,0,c);save();renderList()}
   else if(d.del&&e.target.textContent!='Confirmer ?')e.target.textContent='Confirmer ?'; // confirm() is blocked in some webviews
   else if(d.del){seances.splice(d.del,1);save();renderList()}
 };
